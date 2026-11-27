@@ -1,0 +1,7 @@
+api/target/
+**/__pycache__/
+.venv/
+.idea/
+*.iml
+.vscode/
+.env

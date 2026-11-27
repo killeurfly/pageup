@@ -1,0 +1,13 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+      MYSQL_DATABASE: PageUp
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/legacy.sql:/docker-entrypoint-initdb.d/01-legacy.sql:ro
+      - db-data:/var/lib/mysql
+volumes:
+  db-data:
